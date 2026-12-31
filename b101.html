@@ -36,7 +36,7 @@ header p{margin:0;color:var(--mut);max-width:75ch}
 <h1>Cốt thép các dầm quanh phòng B1.01</h1>
 <p>Dầm tầng 2 (đỉnh dầm +5.400) trên phòng học 3 – B1.01, giữa trục Y19 – Y16 và X7 – X9: D2.6, D2.7, D2.9, D2.14, D2.15; thêm D2.1 có vai bò đỡ D2.12, D2.10, D2.11, D2.12, D2.8 nhấn xuống 50 ở khu vệ sinh kế bên và vách thang máy. Đoạn nối chồng tô vàng. Bỏ chọn "Phương án tránh va chạm" để xem các chỗ thép đụng nhau (tô hồng) nếu đặt thẳng.</p>
 </header>
-<div class="stage"><canvas id="v" aria-label="Mô hình 3D cốt thép các dầm quanh phòng B1.01"></canvas><div class="badge" id="badge">Chưa chạy được hình 3D</div><div class="hint">Cuộn: phóng to về chỗ con trỏ · Chuột phải hoặc Shift + kéo: dời · Hai ngón: chụm phóng to, kéo để dời</div></div>
+<div class="stage"><canvas id="v" aria-label="Mô hình 3D cốt thép các dầm quanh phòng B1.01"></canvas><div class="badge" id="badge">Chưa chạy được hình 3D</div><div class="hint">Cuộn: phóng to về chỗ con trỏ · Chuột phải hoặc Shift + kéo: dời · Hai ngón: tách ra phóng to, chụm lại thu nhỏ, kéo để dời</div></div>
 <div class="bar">
 <label><input type="checkbox" id="b6" checked><span class="sw" style="background:linear-gradient(#c62828 50%,#1565c0 50%)"></span>D2.6 (trục X7)</label>
 <label><input type="checkbox" id="b7" checked><span class="sw" style="background:linear-gradient(#c62828 50%,#1565c0 50%)"></span>D2.7 (trục X9)</label>
@@ -1470,7 +1470,7 @@ build();
 const rc=new THREE.Raycaster(),nd=new THREE.Vector2();
 cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(nd,cam);
  const n=cam.getWorldDirection(new THREE.Vector3()),pl=new THREE.Plane().setFromNormalAndCoplanarPoint(n,ctl.target),P=new THREE.Vector3();if(!rc.ray.intersectPlane(pl,P))return;
- const f=Math.pow(0.999,-e.deltaY*(e.deltaMode===1?33:1)),k=1-1/f;if(cam.position.distanceTo(ctl.target)/f<0.05&&f>1)return;
+ const f=Math.pow(0.999,e.deltaY*(e.deltaMode===1?33:1)),k=1-1/f;if(cam.position.distanceTo(ctl.target)/f<0.05&&f>1)return;
  cam.position.lerp(P,k);ctl.target.lerp(P,k);ctl.update();},{passive:false});
 const stg=cv.parentElement;
 stg.addEventListener('touchstart',()=>{ctl.enableZoom=true;},{capture:true,passive:true});

@@ -40,7 +40,7 @@ header p{margin:0;color:var(--mut);max-width:80ch}
 <h1>Thoát nước tầng hầm và tầng 1, khối A1-A2-A5-A6</h1>
 <p>Dựng từ hai tờ mặt bằng cấp thoát nước tầng hầm, tầng 1 (1/100), chi tiết vệ sinh VS1 – VS4 (1/25), sơ đồ nguyên lý thoát nước, chi tiết hầm tự hoại, hố bơm và mặt bằng tổng thể thoát nước (1/400), bộ TKBVTC trường Cao đẳng GTVT TP.HCM. Mặt bằng kiến trúc đặt đúng cao độ sàn: tầng hầm −2.250, tầng 1 +1.250. Đơn vị: m.</p>
 </header>
-<div class="stage"><canvas id="v" aria-label="Mô hình 3D hệ thống thoát nước tầng hầm và tầng 1"></canvas><div class="tip" id="tip"></div><div class="hint">Cuộn: phóng to về chỗ con trỏ · Chuột phải hoặc nút “Kéo để dời”: dời · Hai ngón: chụm phóng to · Rê chuột lên ống, mương, hố bơm để xem tên</div></div>
+<div class="stage"><canvas id="v" aria-label="Mô hình 3D hệ thống thoát nước tầng hầm và tầng 1"></canvas><div class="tip" id="tip"></div><div class="hint">Cuộn: phóng to về chỗ con trỏ · Chuột phải hoặc nút “Kéo để dời”: dời · Hai ngón: tách ra phóng to, chụm lại thu nhỏ · Rê chuột lên ống, mương, hố bơm để xem tên</div></div>
 <div class="bar">
 <label><input type="checkbox" id="gMu" checked><span class="sw" style="background:var(--mu)"></span>Mương B300 và ống uPVC Ø114 nối mương</label>
 <label><input type="checkbox" id="gPit" checked><span class="sw" style="background:var(--pit)"></span>Hố bơm, bơm chìm, ống đẩy</label>
@@ -670,7 +670,7 @@ label('Mương B300, 32 m, i = 0,2%','#00695c',V(80,ZB+0.8,-40.2),0.5);
 const rc=new THREE.Raycaster(),nd=new THREE.Vector2();
 cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(nd,cam);
  const n=cam.getWorldDirection(new THREE.Vector3()),pl=new THREE.Plane().setFromNormalAndCoplanarPoint(n,ctl.target),P=new THREE.Vector3();if(!rc.ray.intersectPlane(pl,P))return;
- const f=Math.pow(0.999,-e.deltaY*(e.deltaMode===1?33:1)),k=1-1/f;if(cam.position.distanceTo(ctl.target)/f<0.3&&f>1)return;
+ const f=Math.pow(0.999,e.deltaY*(e.deltaMode===1?33:1)),k=1-1/f;if(cam.position.distanceTo(ctl.target)/f<0.3&&f>1)return;
  cam.position.lerp(P,k);ctl.target.lerp(P,k);ctl.update();},{passive:false});
 const stg=cv.parentElement;
 stg.addEventListener('touchstart',()=>{ctl.enableZoom=true;},{capture:true,passive:true});
